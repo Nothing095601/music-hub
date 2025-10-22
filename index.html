@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music.com</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/styleAbout.css">
+    <link rel="stylesheet" href="utility.css">
+</head>
+
+<body>
+    <div class="container flex bg-black">
+        <!-- Left Sidebar -->
+        <div class="left">
+            <div class="close">
+                <img class="invert" src="close.svg" alt="">
+            </div>
+            <div class="home bg-grey rounded m-1 p-1">
+                <div class="logo"><img class="invert" src="logo.svg" alt=""></div>
+                <ul>
+                    <li><img class="invert" src="home.svg" alt="home">Home</li>
+                    <li><img class="invert" src="search.svg" alt="search">Search</li>
+                </ul>
+            </div>
+            <div class="library bg-grey rounded m-1 p-1">
+                <div class="heading">
+                    <img class="invert" src="playlist.svg" alt="">
+                    <h2>Your Library</h2>
+                </div>
+                <div class="songlist">
+                    <ul>
+                        <!-- Dynamic Song List -->
+                    </ul>
+                </div>
+                <div class="footer">
+                    <div><a href="#"><span>Legal</span></a></div>
+                    <div><a href="#"><span>Privacy Center</span></a></div>
+                    <div><a href="#"><span>Privacy Policy</span></a></div>
+                    <div><a href="#"><span>Cookies</span></a></div>
+                    <div><a href="#"><span>About Ads</span></a></div>
+                    <div><a href="#"><span>Accessibility</span></a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Main Content -->
+        <div class="right bg-grey rounded">
+            <div class="header">
+                <div class="nav">
+                    <div class="hamburgerCont">
+                        <img class="invert hamburger" src="hamburger.svg" alt="">
+                    </div>
+                </div>
+                <div class="button">
+                    <button class="signupbtn" onclick="openForm('signupForm')">Sign up</button>
+                    <button class="loginbtn" onclick="openForm('loginForm')">Login</button>
+                </div>
+            </div>
+
+            <div class="spotifyPlaylists">
+                <h1 >Music Playlists</h1>
+                <div class="cardcontainer">
+                    <div data-folder="cs" class="card">
+                        <div class="play">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 20V4L19 12L5 20Z" stroke="#141B34" fill="#000" stroke-width="1.5"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <img src="Image/cover.jpeg">
+                        <h2>Hot Hits</h2>
+                        <p>By Music</p>
+                    </div>
+                    <div data-folder="ncs" class="card">
+                        <div class="play">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 20V4L19 12L5 20Z" stroke="#141B34" fill="#000" stroke-width="1.5"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <img src="Image/Happy Hits.jpeg">
+                        <h2>Happy Hits!</h2>
+                        <p>Hits to boost your mood and fill you with happiness!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playbar -->
+            <div class="playbar">
+                <div class="seekbar">
+                    <div class="circle"></div>
+                </div>
+                <div class="abovebar">
+                    <div class="songinfo"></div>
+                    <div class="songbutton">
+                        <img id="previous" src="prevsong.svg" alt="">
+                        <img id="play" src="play.svg" alt="">
+                        <img id="next" src="nextsong.svg" alt="">
+                    </div>
+                    <div class="timevol">
+                        <div class="songtime"></div>
+                        <div class="volume">
+                            <img src="volume.svg" alt="">
+                            <div class="range">
+                                <input type="range" name="volume" id="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Footer Section -->
+            <div class="line">
+                <div class="footer2">
+                    <div class="grid">
+                        <ul>
+                            <span>Company</span>
+                            <li><a href="about.html" class="footer-link">About</a></li>
+                            <li>Jobs</li>
+                            <li>For the record</li>
+                        </ul>
+                        <ul>
+                            <span>Communities</span>
+                            <li>For Artists</li>
+                            <li>Developers</li>
+                            <li>Advertising</li>
+                            <li>Investors</li>
+                            <li>Vendors</li>
+                        </ul>
+                        <ul>
+                            <span>Useful links</span>
+                            <li>Support</li>
+                            <li>Free Mobile App</li>
+                            <li>Popular by Country</li>
+                        </ul>
+                        <ul>
+                            <span>Music Plans</span>
+                            <li>Premium Individual</li>
+                            <li>Premium Duo</li>
+                            <li>Premium Family</li>
+                            <li>Premium Student</li>
+                            <li>Music Free</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupForm" class="form-modal hidden">
+        <div class="form-box">
+            <span class="close-btn" onclick="closeForm('signupForm')">&times;</span>
+            <h2>Sign Up</h2>
+            <form>
+                <label>Full Name:</label>
+                <input type="text" required>
+                <label>Email:</label>
+                <input type="email" required>
+                <label>Contact Number:</label>
+                <input type="tel" required>
+                <label>Address:</label>
+                <textarea rows="3" required></textarea>
+                <label>Password:</label>
+                <input type="password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginForm" class="form-modal hidden">
+        <div class="form-box">
+            <span class="close-btn" onclick="closeForm('loginForm')">&times;</span>
+            <h2>Login</h2>
+            <form>
+                <label>Email:</label>
+                <input type="email" required>
+                <label>Password:</label>
+                <input type="password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Section -->
+    <script>
+        function openForm(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeForm(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

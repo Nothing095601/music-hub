@@ -1,0 +1,84 @@
+.border{
+    border: 2px solid  red;
+    margin: 3px;
+}
+
+.flex{
+    display: flex;
+}
+
+.justify-center{
+    justify-content: center;
+}
+
+.items-center{
+    align-items: center;
+}
+
+.bg-black{
+    background-color: black;
+    color: white;
+}
+
+.invert{
+    filter: invert(1);
+}
+
+.bg-grey{
+    background-color: #121212;
+}
+
+.rounded{
+    border-radius: 7px;
+}
+
+.m-1{
+    margin: 5px;
+}
+
+.p-1{
+    padding: 10px;
+}
+
+
+/* For Webkit browsers (e.g., Chrome, Safari) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px; /* Optional: for horizontal scrollbar */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #333; /* Dark color for the thumb */
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #222; /* Dark color for the track */
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin; /* Optional: can be auto, thin, none */
+  scrollbar-color: #333 #222; /* Thumb and track */
+}
+
+.right {
+    overflow-y: auto; /* enables vertical scrolling */
+    max-height: 90vh; /* ensures it doesn't overflow the viewport */
+    scrollbar-color: #333 #222; /* Optional: dark scrollbar for Firefox */
+    scrollbar-width: thin; /* Optional: thin scrollbar */
+}
+
+/* For Webkit browsers (Chrome, Safari) */
+.right::-webkit-scrollbar {
+    width: 10px;
+}
+
+.right::-webkit-scrollbar-thumb {
+    background-color: #444;
+    border-radius: 5px;
+}
+
+.right::-webkit-scrollbar-track {
+    background-color: #222;
+}
