@@ -69,7 +69,7 @@ function playMusic(track, pause = false) {
 
 // Display available albums (folders)
 async function displayAlbums() {
-  const folders = ["ncs", "cs", "1900's Songs", "1950's Song", "A.R. Rahman","Arjit singh","English Song","kk","Poetry","Talha Anjum"]; 
+  const folders = ["ncs", "cs", "1900's Songs", "1950's Song", "A.R. Rahman", "Arjit singh", "English Song", "kk", "Poetry", "Talha Anjum"];
 
   let container = document.querySelector(".cardcontainer");
   container.innerHTML = "";
@@ -145,15 +145,22 @@ function main() {
 
   // Previous song
   document.getElementById("previous").addEventListener("click", () => {
-    let index = songs.indexOf(currentSong.src.split("/").pop());
-    if (index > 0) playMusic(songs[index - 1]);
+    let currentFile = decodeURI(currentSong.src.split("/").pop());
+    let index = songs.findIndex(s => decodeURI(s) === currentFile);
+    if (index > 0) {
+      playMusic(songs[index - 1]);
+    }
   });
 
   // Next song
   document.getElementById("next").addEventListener("click", () => {
-    let index = songs.indexOf(currentSong.src.split("/").pop());
-    if (index < songs.length - 1) playMusic(songs[index + 1]);
+    let currentFile = decodeURI(currentSong.src.split("/").pop());
+    let index = songs.findIndex(s => decodeURI(s) === currentFile);
+    if (index < songs.length - 1) {
+      playMusic(songs[index + 1]);
+    }
   });
+
 
   // Volume slider
   document.querySelector(".range input").addEventListener("input", e => {
